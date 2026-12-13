@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KALZZ HOST: hosting bot WhatsApp dengan pairing lewat web, dashboard server, dan status bot aktif.">
+  <title>KALZZ HOST - Hosting Bot WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#beranda" aria-label="KALZZ HOST beranda">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      <span>KALZZ <b>HOST</b></span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#pairing">Pairing</a>
+      <a href="#saluran">Saluran</a>
+    </nav>
+    <div class="status-chip" id="statusChip" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="statusText">MENGHUBUNGI</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy reveal">
+        <p class="kicker">LAYANAN HOSTING BOT WHATSAPP</p>
+        <h1>Bot kamu.<br>Mesin yang jaga.</h1>
+        <p class="lede">Minta kode pairing lewat web, atur nama dan nomor bot, lalu pakai fitur harian seperti biasa. Menu owner tetap tertutup untuk setiap bot tamu.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pairing">Mulai pairing</a>
+          <a class="btn btn-ghost" href="#dashboard">Lihat dashboard</a>
+        </div>
+        <p class="hero-note" id="publicUrl">Alamat publik sedang dimuat.</p>
+      </div>
+
+      <div class="console reveal" style="--delay:120ms" aria-label="Status mesin hosting">
+        <div class="console-bar">
+          <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>host@kallezz:~</span>
+          <span class="console-tag">LIVE</span>
+        </div>
+        <div class="console-body">
+          <p><span class="prompt">$</span> status --hosting</p>
+          <p class="console-line"><span>user</span><b id="consoleUsers">--</b></p>
+          <p class="console-line"><span>bot aktif</span><b id="consoleActive">--</b></p>
+          <p class="console-line"><span>command</span><b id="consoleCommands">--</b></p>
+          <p class="console-line"><span>uptime</span><b id="consoleUptime">--</b></p>
+          <p class="console-line"><span>node</span><b id="consoleNode">--</b></p>
+          <p><span class="prompt">$</span> <span class="caret" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <a class="channel-band" id="saluran" href="https://whatsapp.com/channel/0029VbCquHxKWEKx2W9D5G0e" target="_blank" rel="noopener noreferrer">
+      <span class="band-label">INFO TERBARU</span>
+      <span class="band-title">JOIN SALURAN BOT UNTUK INFO BOT UPDATE</span>
+      <span class="band-cta">Buka saluran
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <section class="metrics" id="dashboard" aria-label="Statistik hosting">
+      <article class="metric reveal">
+        <span class="metric-label">TOTAL USER</span>
+        <strong id="metricUsers">--</strong>
+        <span class="metric-sub">nomor terdaftar</span>
+      </article>
+      <article class="metric reveal" style="--delay:60ms">
+        <span class="metric-label">BOT AKTIF</span>
+        <strong id="metricActive">--</strong>
+        <span class="metric-sub">socket terhubung</span>
+      </article>
+      <article class="metric reveal" style="--delay:120ms">
+        <span class="metric-label">COMMAND</span>
+        <strong id="metricCommands">--</strong>
+        <span class="metric-sub">fitur terpasang</span>
+      </article>
+      <article class="metric reveal" style="--delay:180ms">
+        <span class="metric-label">KATEGORI</span>
+        <strong id="metricCategories">--</strong>
+        <span class="metric-sub">grup perintah</span>
+      </article>
+    </section>
+
+    <section class="ops" aria-label="Detail mesin dan bot">
+      <article class="panel reveal">
+        <div class="panel-head">
+          <h2>Status server</h2>
+          <span class="panel-meta" id="serverTime">--</span>
+        </div>
+        <dl class="kv">
+          <div><dt>Host</dt><dd id="serverHost">--</dd></div>
+          <div><dt>Sistem</dt><dd id="serverDistro">--</dd></div>
+          <div><dt>Arsitektur</dt><dd id="serverArch">--</dd></div>
+          <div><dt>CPU</dt><dd id="serverCpu">--</dd></div>
+          <div><dt>RAM</dt><dd id="serverRam">--</dd></div>
+          <div><dt>Disk</dt><dd id="serverDisk">--</dd></div>
+          <div><dt>Uptime</dt><dd id="serverUptime">--</dd></div>
+          <div><dt>Node</dt><dd id="serverNode">--</dd></div>
+        </dl>
+      </article>
+
+      <article class="panel reveal" style="--delay:60ms">
+        <div class="panel-head">
+          <h2>Bot terdaftar</h2>
+          <span class="panel-meta" id="botCount">0 bot</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nama</th><th>Nomor</th><th>Status</th></tr></thead>
+            <tbody id="botRows">
+              <tr><td colspan="3" class="empty">Belum ada bot terdaftar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="forms" id="pairing" aria-label="Alur pairing dan pengaturan bot">
+      <form class="card reveal" id="pairForm">
+        <div class="card-head">
+          <span class="step">01</span>
+          <div><h2>Pairing bot baru</h2><p>Masukkan nomor WhatsApp yang mau dipasang.</p></div>
+        </div>
+        <label for="pairNumber">Nomor WhatsApp</label>
+        <input id="pairNumber" name="number" type="tel" inputmode="numeric" placeholder="6281234567890" autocomplete="off" required>
+        <label for="pairName">Nama bot</label>
+        <input id="pairName" name="name" type="text" placeholder="Bot KALZZ" maxlength="40" autocomplete="off" required>
+        <button class="btn btn-primary" type="submit">Minta kode pairing</button>
+        <p class="form-msg" id="pairMsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <form class="card reveal" id="settingsForm" style="--delay:60ms">
+        <div class="card-head">
+          <span class="step">02</span>
+          <div><h2>Atur bot yang sudah jalan</h2><p>Ubah nama tampilan dan nomor identitas bot.</p></div>
+        </div>
+        <label for="setNumber">Nomor pendaftaran</label>
+        <input id="setNumber" name="number" type="tel" inputmode="numeric" placeholder="6281234567890" autocomplete="off" required>
+        <label for="setName">Nama baru</label>
+        <input id="setName" name="name" type="text" maxlength="40" autocomplete="off" required>
+        <label for="setBotNumber">Nomor bot</label>
+        <input id="setBotNumber" name="botNumber" type="tel" inputmode="numeric" autocomplete="off">
+        <button class="btn btn-ghost" type="submit">Simpan pengaturan</button>
+        <p class="form-msg" id="setMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>VIOLENCE BOT <i>/</i> KALZZ HOST</span>
+    <span>Bot utama tetap di mesin privat. Hosting publik hanya untuk jadibot.</span>
+  </footer>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
