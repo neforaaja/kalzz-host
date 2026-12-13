@@ -127,7 +127,11 @@ async function load() {
     const chip = $("statusChip");
     chip.classList.remove("is-live");
     chip.classList.add("is-down");
-    setText("statusText", "DATA TIDAK TERSEDIA");
+    setText("statusText", "API OFFLINE");
+    setText(
+      "publicUrl",
+      `API tidak terjangkau: ${API_BASE || location.origin}. Halaman tetap terbuka, data akan dimuat ulang otomatis.`
+    );
   }
 }
 
